@@ -54,9 +54,9 @@ cd suite && ./clone.sh && ./install.sh && ./docs.sh
 
 | Library | What it is |
 | --- | --- |
-| [`certificate`](https://github.com/Ghoti-io/certificate) | Certificates and keys: strict DER, PEM, PKCS#8, PKCS#12, X.509 with path validation and issuance, a certificate revocation list and a basic OCSP response, plus a trust store, path building and RFC 9525 names. The cryptography is security's |
+| [`certificate`](https://github.com/Ghoti-io/certificate) | Certificates and keys: strict DER, PEM, PKCS#8, PKCS#12, X.509 with path validation and issuance, a trust store, path building and RFC 9525 names, and revocation checking over CRLs and OCSP responses. The cryptography is security's |
 | [`security`](https://github.com/Ghoti-io/security) | Cryptographic primitives: hashes, MACs, key derivation, symmetric encryption, key agreement, signatures, password hashes, and the kernel generator. Certificates and handshakes live in their own libraries |
-| [`tls`](https://github.com/Ghoti-io/tls) | TLS 1.3 over buffers, for both roles, with no I/O and no clock: a record layer for a byte stream, or handshake messages by epoch for QUIC, plus session tickets, resumption and early data |
+| [`tls`](https://github.com/Ghoti-io/tls) | TLS 1.3 and 1.2 over buffers, for both roles, with no I/O and no clock: a record layer for a byte stream, or handshake messages by epoch for QUIC, plus client certificates, session tickets, resumption, early data, and revocation checking with OCSP stapling |
 
 ### Media
 
@@ -83,6 +83,11 @@ A family of libraries for 2D vector graphics that gives the same bits on every h
 | Library | What it is |
 | --- | --- |
 | [`http`](https://github.com/Ghoti-io/http) | An HTTP/1.1, HTTP/2 and WebSocket codec — parsers, writers, HPACK, a connection state machine and permessage-deflate — bytes in and bytes out, with no sockets |
+| [`net`](https://github.com/Ghoti-io/net) | **Scaffold.** The connection layer the protocol libraries will share: dialing, listening, timeouts, limits and TLS wrapping, with nothing specific to one protocol |
+| [`http-server`](https://github.com/Ghoti-io/http-server) | **Scaffold.** An HTTP/1.1, HTTP/2 and WebSocket server that will join `http` and `tls` to the network through `net` |
+| [`http-client`](https://github.com/Ghoti-io/http-client) | **Scaffold.** The client counterpart of `http-server` |
+| [`dns`](https://github.com/Ghoti-io/dns) | **Scaffold.** A DNS message codec, bytes in and bytes out |
+| [`dns-client`](https://github.com/Ghoti-io/dns-client) | **Scaffold.** A stub resolver built on `dns` and `net` |
 
 ### Language and runtime
 
@@ -150,7 +155,7 @@ Third-party code, kept as its own repository and built like the rest. It was not
 | --- | --- |
 | [`cjelly`](https://github.com/Ghoti-io/cjelly) | A Vulkan-first GUI: native windows, its own renderer, and a render graph per window. The demo runs on Linux, with X11 and Vulkan, and draws panels, an image and a Wavefront model |
 
-Not every library is finished, and each repository's own README says where it stands. The shape libraries are scaffolds, and `lang-wasm` is partly done. `vendor-sqlite` is the SQLite amalgamation, not a library written here, and it keeps SQLite's public-domain header. `suite` builds whatever is checked out.
+Not every library is finished, and each repository's own README says where it stands. The shape libraries and the new network libraries are scaffolds, and `lang-wasm` is partly done. `vendor-sqlite` is the SQLite amalgamation, not a library written here, and it keeps SQLite's public-domain header. `suite` builds whatever is checked out.
 
 ## Puns
 
