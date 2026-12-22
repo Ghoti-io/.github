@@ -22,140 +22,143 @@ cd suite && ./clone.sh && ./install.sh && ./docs.sh
 
 ## The libraries
 
-### Foundation
+Each library has its own repository and does one job. Take only the ones you need: `suite` knows what each one depends on.
 
-| Library | What it is |
+**Nothing has been released yet**, so any interface can still change. Two labels mark the libraries that are furthest from ready:
+
+- 🚧 **In progress**: it does real work today, but large parts are missing.
+- 📝 **Planned**: the repository exists, but the feature does not.
+
+A library without a label is not necessarily finished. Its own README says what works and what doesn't.
+
+**Jump to:** [Basics](#basics) · [Text and documents](#text-and-documents) · [Files and compression](#files-and-compression) · [Images, sound and 3D](#images-sound-and-3d) · [Drawing, fonts and page layout](#drawing-fonts-and-page-layout) · [Security](#security) · [Networking](#networking) · [Programming languages](#programming-languages) · [Defiant](#defiant) · [Experiments](#experiments)
+
+### Basics
+
+| Library | What it does |
 | --- | --- |
-| [`cutil`](https://github.com/Ghoti-io/cutil) | The foundation the rest of the suite is built on: an allocator, containers, checked arithmetic, threads and synchronisation, and the filesystem |
-| [`math`](https://github.com/Ghoti-io/math) | Deterministic elementary functions that give the same bits on every host: sin, cos, tan, atan2, exp, log, pow and hypot on `double`, within 1 ulp and identical on every target |
+| [`cutil`](https://github.com/Ghoti-io/cutil) | The foundation for almost everything else: memory, containers, threads, files and sockets |
+| [`math`](https://github.com/Ghoti-io/math) | Math functions such as sine, logarithm and power, built to give the same answer on every machine |
+| [`chron`](https://github.com/Ghoti-io/chron) | Dates, times, calendars, durations and time zones |
+| [`unicode`](https://github.com/Ghoti-io/unicode) | Working with text in any script: character properties, upper and lower case, normalization, and where characters, words and sentences begin and end |
+| [`locale`](https://github.com/Ghoti-io/locale) | 🚧 How different languages and regions write dates, numbers and lists. Only the language-neutral defaults are in so far |
 
-### Text
+### Text and documents
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`regex`](https://github.com/Ghoti-io/regex) | Regular expressions over one parser and four engines. Twelve of eighteen dialects compile and match — ECMAScript, PCRE2, Perl, POSIX and GNU BRE and ERE, Python, Vim, I-Regexp, RE2 and Rust — and the other six are named and report unsupported |
-| [`text`](https://github.com/Ghoti-io/text) | Structured text, each format with a document, a streaming parser and a writer: JSON (with Pointer, Path, Patch, Merge Patch and Schema), CSV, YAML 1.2.2, TOML v1.0.0, and INI |
-| [`unicode`](https://github.com/Ghoti-io/unicode) | The Unicode Character Database as generated tables, and the algorithms the Standard Annexes define over them: properties, normalisation, case mapping, segmentation, bidi and character names |
+| [`text`](https://github.com/Ghoti-io/text) | Reads and writes JSON, YAML, TOML, CSV and INI |
+| [`markup`](https://github.com/Ghoti-io/markup) | Reads and writes HTML and XML, and works out which CSS styles apply to a document |
+| [`regex`](https://github.com/Ghoti-io/regex) | Regular expressions in the dialect you already know, including JavaScript, PCRE2, Perl, Python, POSIX, RE2 and Rust |
 
-### Time
+### Files and compression
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`chron`](https://github.com/Ghoti-io/chron) | Time: instants, civil dates, calendars, durations, time zones, and the text formats for all of them |
+| [`compress`](https://github.com/Ghoti-io/compress) | Compresses and decompresses data: gzip, zstd, Brotli, xz, bzip2, LZ4 and more |
+| [`archive`](https://github.com/Ghoti-io/archive) | Reads and writes tar, zip, 7z, ar and cpio archives. It never touches your disk unless you ask it to |
 
-### Compression and archives
+### Images, sound and 3D
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`archive`](https://github.com/Ghoti-io/archive) | Archive containers, read and written **without touching the filesystem**. Tar is read in all four forms (v7, ustar, GNU and pax) and written as pax; zip is read and written (stored, deflate, bzip2, zstd and LZMA); 7z, ar and cpio are read and written, and shar is written. `.tar.gz`, `.tar.zst`, `.tar.lz4`, `.tar.lzma` and `.tar.bz2` work both ways |
-| [`compress`](https://github.com/Ghoti-io/compress) | Streaming compression: deflate, zlib, gzip, Brotli, bzip2, xz, LZMA, LZ4, LZW, RLE and zstd, with CRC-32, Adler-32 and xxHash |
+| [`image`](https://github.com/Ghoti-io/image) | Reads and writes PNG, JPEG, WebP, GIF, TIFF, BMP and icon files, animations included |
+| [`color`](https://github.com/Ghoti-io/color) | Converts colors accurately between color spaces, including ICC profiles, CMYK and HDR |
+| [`audio`](https://github.com/Ghoti-io/audio) | 🚧 Reads and writes WAV, AIFF, FLAC and MP3, and reads Ogg Vorbis and Opus |
+| [`model`](https://github.com/Ghoti-io/model) | Reads 3D models in the OBJ, STL and OFF formats, and writes OBJ and STL |
+
+### Drawing, fonts and page layout
+
+These build on one another, from a single curve up to a whole styled page.
+
+| Library | What it does |
+| --- | --- |
+| [`shape-geometry`](https://github.com/Ghoti-io/shape-geometry) | The geometry of 2D drawing: lines, curves, paths and transforms |
+| [`shape-scene`](https://github.com/Ghoti-io/shape-scene) | Describes a drawing once, so that any of the renderers can draw it |
+| [`shape-cpu`](https://github.com/Ghoti-io/shape-cpu) | Turns a drawing into pixels, with no graphics card needed |
+| [`shape-dxf`](https://github.com/Ghoti-io/shape-dxf) | Saves a drawing as a DXF file for CAD programs |
+| [`vector`](https://github.com/Ghoti-io/vector) | 🚧 Loads SVG files and turns them into drawings |
+| [`font`](https://github.com/Ghoti-io/font) | Reads and writes font files, and turns text into correctly placed glyphs. Handles TrueType, OpenType, WOFF, variable fonts and older bitmap formats |
+| [`layout-inline`](https://github.com/Ghoti-io/layout-inline) | Sets text in lines and paragraphs: wrapping, justification, right-to-left and vertical writing |
+| [`layout`](https://github.com/Ghoti-io/layout) | 🚧 Works out where everything on a page goes, by the CSS rules: blocks, flexbox, grid, tables and columns |
+| [`layout-paint`](https://github.com/Ghoti-io/layout-paint) | 🚧 Turns a page from `layout` into a drawing |
 
 ### Security
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`certificate`](https://github.com/Ghoti-io/certificate) | Certificates and keys: strict DER, PEM, PKCS#8, PKCS#12, X.509 with path validation and issuance, a trust store, path building and RFC 9525 names, and revocation checking over CRLs and OCSP responses. The cryptography is security's |
-| [`security`](https://github.com/Ghoti-io/security) | Cryptographic primitives: hashes, MACs, key derivation, symmetric encryption, key agreement, signatures, password hashes, and the kernel generator. Certificates and handshakes live in their own libraries |
-| [`tls`](https://github.com/Ghoti-io/tls) | TLS 1.3 and 1.2 over buffers, for both roles, with no I/O and no clock: a record layer for a byte stream, or handshake messages by epoch for QUIC, plus client certificates, session tickets, resumption, early data, and revocation checking with OCSP stapling |
+| [`security`](https://github.com/Ghoti-io/security) | The cryptographic building blocks: hashing, encryption, signatures, key exchange and password hashing |
+| [`certificate`](https://github.com/Ghoti-io/certificate) | Reads, creates and checks the certificates and keys that prove who you are talking to |
+| [`tls`](https://github.com/Ghoti-io/tls) | Secure connections with TLS 1.2 and 1.3, as a client or a server |
 
-### Media
+### Networking
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`audio`](https://github.com/Ghoti-io/audio) | Sound as tracks with metadata: WAV, AIFF and FLAC read and written; MPEG audio read and MP3 written; Vorbis and Opus read and decoded |
-| [`color`](https://github.com/Ghoti-io/color) | A colour engine: colour-space description, ICC profiles, and transforms between spaces, including CMYK and PQ/HLG. Deliberately not a colour *management* system |
-| [`font`](https://github.com/Ghoti-io/font) | Fonts: sfnt and `ttcf` collections, `glyf`, CFF and CFF2 outlines, Type 1, WOFF and WOFF2, variable fonts, shaping and paragraph layout (inline objects, columns, ruby and emphasis marks), and the standalone bitmaps PCF, BDF, PSF and Unifont hex, rasterised to 8-bit coverage |
-| [`image`](https://github.com/Ghoti-io/image) | Raster imaging as a multi-image document with metadata, colour information and operations: PNG and APNG, JPEG, BMP, GIF, ICO and CUR, WebP, and TIFF |
-| [`model`](https://github.com/Ghoti-io/model) | 3D model formats over a byte stream: Wavefront OBJ geometry and MTL materials, STL in both spellings, and Geomview OFF |
+| [`net`](https://github.com/Ghoti-io/net) | 🚧 Opens and accepts network connections, with timeouts, limits and TLS taken care of |
+| [`http`](https://github.com/Ghoti-io/http) | Understands HTTP/1.1, HTTP/2 and WebSocket messages, and leaves the actual networking to you |
+| [`http-server`](https://github.com/Ghoti-io/http-server) | A web server to build into your program: HTTP/1.1, HTTP/2 and WebSocket, with or without TLS |
+| [`http-client`](https://github.com/Ghoti-io/http-client) | 📝 Makes HTTP requests |
+| [`dns`](https://github.com/Ghoti-io/dns) | 📝 Reads and writes DNS messages |
+| [`dns-client`](https://github.com/Ghoti-io/dns-client) | 📝 Looks up DNS records, such as a domain's mail servers |
 
-### Shapes
+### Programming languages
 
-A family of libraries for 2D vector graphics that gives the same bits on every host. They are scaffolds so far: a version call and the gates every library runs in `make test`.
+Languages you can embed in your own program. They share one runtime, so features such as memory management and debugging are built once.
 
-| Library | What it is |
+| Language | What it does |
 | --- | --- |
-| [`shape-geometry`](https://github.com/Ghoti-io/shape-geometry) | Paths, transforms and flattening |
-| [`shape-scene`](https://github.com/Ghoti-io/shape-scene) | The family's waist: resources and lists, and the versioned scene above them |
-| [`shape-cpu`](https://github.com/Ghoti-io/shape-cpu) | The CPU rasterizer |
+| [`lang-tang`](https://github.com/Ghoti-io/lang-tang) | Tang, my own language for templates and scripts |
+| [`lang-ecmascript`](https://github.com/Ghoti-io/lang-ecmascript) | 🚧 JavaScript. The language itself runs, but the standard library is still being built and there is no public way to run a script yet |
+| [`lang-wasm`](https://github.com/Ghoti-io/lang-wasm) | 🚧 Runs WebAssembly modules |
+| [`bridge-tang-wasm`](https://github.com/Ghoti-io/bridge-tang-wasm) | Lets Tang programs use types and functions written in WebAssembly |
+| [`ctang`](https://github.com/Ghoti-io/ctang) | The original Tang. **Deprecated: use `lang-tang`** |
 
-### Network
+<details>
+<summary>The shared runtime underneath (for people building a language)</summary>
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`http`](https://github.com/Ghoti-io/http) | An HTTP/1.1, HTTP/2 and WebSocket codec — parsers, writers, HPACK, a connection state machine and permessage-deflate — bytes in and bytes out, with no sockets |
-| [`net`](https://github.com/Ghoti-io/net) | **Scaffold.** The connection layer the protocol libraries will share: dialing, listening, timeouts, limits and TLS wrapping, with nothing specific to one protocol |
-| [`http-server`](https://github.com/Ghoti-io/http-server) | **Scaffold.** An HTTP/1.1, HTTP/2 and WebSocket server that will join `http` and `tls` to the network through `net` |
-| [`http-client`](https://github.com/Ghoti-io/http-client) | **Scaffold.** The client counterpart of `http-server` |
-| [`dns`](https://github.com/Ghoti-io/dns) | **Scaffold.** A DNS message codec, bytes in and bytes out |
-| [`dns-client`](https://github.com/Ghoti-io/dns-client) | **Scaffold.** A stub resolver built on `dns` and `net` |
+| [`runtime-core`](https://github.com/Ghoti-io/runtime-core) | Runs programs within limits on time, memory and what they may do |
+| [`runtime-heap`](https://github.com/Ghoti-io/runtime-heap) | Garbage collection |
+| [`runtime-jit`](https://github.com/Ghoti-io/runtime-jit) | Compiles programs to machine code as they run, on x86-64 and arm64 |
+| [`runtime-debug`](https://github.com/Ghoti-io/runtime-debug) | Breakpoints and stepping, from editors such as VS Code |
 
-### Language and runtime
-
-A language runtime shared by the suite's languages: an execution core, a garbage collector and a debugger, with bytecode interpretation and a JIT that runs on x86-64 and arm64.
-
-#### The runtime
-
-The parts any engine runs on.
-
-| Library | What it is |
-| --- | --- |
-| [`runtime-core`](https://github.com/Ghoti-io/runtime-core) | The core of the language runtime: the execution context and the frame protocol that engines run on, and no engine of its own |
-| [`runtime-heap`](https://github.com/Ghoti-io/runtime-heap) | The collector of the language runtime: a precise, non-moving mark-and-sweep heap that attaches to a runtime-core context |
-| [`runtime-jit`](https://github.com/Ghoti-io/runtime-jit) | The baseline JIT of the language runtime: a low-level IR, an x86-64 backend and an arm64 backend, and stack maps and deoptimization records in runtime-core's format |
-| [`runtime-debug`](https://github.com/Ghoti-io/runtime-debug) | The debugger of the language runtime: breakpoints, stepping and the state of a stop, and a Debug Adapter Protocol adapter over a transport the host binds |
-
-#### Engines
-
-Languages that run on the runtime.
-
-| Library | What it is |
-| --- | --- |
-| [`lang-tang`](https://github.com/Ghoti-io/lang-tang) | The Tang engine of the language runtime, replacing ctang: templates and scripts, an interpreter, and a baseline JIT through runtime-jit |
-| [`lang-wasm`](https://github.com/Ghoti-io/lang-wasm) | A WebAssembly 3.0 decoder, validator, translator, interpreter and baseline JIT, with a WAT and WAST parser. Still being filled in |
-
-#### Tang (deprecated)
-
-| Library | What it is |
-| --- | --- |
-| [`ctang`](https://github.com/Ghoti-io/ctang) | **Deprecated; use `lang-tang`.** Tang, a template language with an x86-64 JIT and a bytecode-VM fallback, which are required to agree |
+</details>
 
 ### Defiant
 
-Defiant is a self-hosted application framework, written in C on the Ghoti.io suite. Web is one front end of several planned, and the only one that exists today. It is meant to keep working across upgrades, to lock no one in, and to be operable by AI. Early development; do not use.
+Defiant is a self-hosted application framework built on the libraries above. Web is the first of several planned front ends. It is meant to keep working across upgrades, to lock no one in, and to be operable by AI.
 
-#### Storage
+**Early development; do not use.**
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`defiant-storage`](https://github.com/Ghoti-io/defiant-storage) | A storage port for immutable revision documents, blobs, projection rows and outbox rows. A read sees the last commit; writes to one tenant are serializable |
-| [`defiant-storage-memory`](https://github.com/Ghoti-io/defiant-storage-memory) | The in-memory backend for defiant-storage. Committed bytes stay in the process |
-| [`defiant-storage-sqlite`](https://github.com/Ghoti-io/defiant-storage-sqlite) | The SQLite backend for defiant-storage: one database file per tenant, using vendor-sqlite |
+| [`defiant-core`](https://github.com/Ghoti-io/defiant-core) | The heart of the framework: accounts, permissions, content, templates and modules |
+| [`defiant-web`](https://github.com/Ghoti-io/defiant-web) | Serves a Defiant site over the web, including its admin pages |
 
-#### Application
+<details>
+<summary>Storage and testing</summary>
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`defiant-core`](https://github.com/Ghoti-io/defiant-core) | The Defiant kernel: a request context, a fiber scheduler, an offload pool and a yield watchdog, with the tenant carried on every request |
-| [`defiant-web`](https://github.com/Ghoti-io/defiant-web) | The HTTP adapter for Defiant: one listener, HTTP/1.1 in, and a call to defiant-core for the tenant, the session and the page, with a server-rendered admin |
-| [`defiant-test`](https://github.com/Ghoti-io/defiant-test) | The milestone harness for Defiant: tenant export and import, and the six gates that close milestone 1 — cross-tenant isolation, an access-filter bypass, erasure that survives restore, a memory-to-SQLite round trip, an unsafe-list lint and a scan for internal ids in rendered pages |
+| [`defiant-storage`](https://github.com/Ghoti-io/defiant-storage) | How Defiant stores content and its history, whichever database is behind it |
+| [`defiant-storage-memory`](https://github.com/Ghoti-io/defiant-storage-memory) | Keeps everything in memory |
+| [`defiant-storage-sqlite`](https://github.com/Ghoti-io/defiant-storage-sqlite) | Stores it in SQLite |
+| [`defiant-storage-postgres`](https://github.com/Ghoti-io/defiant-storage-postgres) | Stores it in PostgreSQL |
+| [`defiant-storage-sql`](https://github.com/Ghoti-io/defiant-storage-sql) | The part the SQL databases have in common |
+| [`defiant-test`](https://github.com/Ghoti-io/defiant-test) | Checks that Defiant keeps its promises, such as keeping one site's data away from another's |
+| [`vendor-sqlite`](https://github.com/Ghoti-io/vendor-sqlite) | SQLite itself, packaged to build with the rest. Not written by this project |
 
-### Vendored
+</details>
 
-Third-party code, kept as its own repository and built like the rest. It was not written by this project.
-
-| Library | What it is |
-| --- | --- |
-| [`vendor-sqlite`](https://github.com/Ghoti-io/vendor-sqlite) | SQLite 3.53.4, the official amalgamation, so more than one library can link the same pin. The public API is `sqlite3_*`, with no wrapper |
-
-### Experimental
+### Experiments
 
 **Proof of concept. Do not use it for anything yet.**
 
-| Library | What it is |
+| Library | What it does |
 | --- | --- |
-| [`cjelly`](https://github.com/Ghoti-io/cjelly) | A Vulkan-first GUI: native windows, its own renderer, and a render graph per window. The demo runs on Linux, with X11 and Vulkan, and draws panels, an image and a Wavefront model |
-
-Not every library is finished, and each repository's own README says where it stands. The shape libraries and the new network libraries are scaffolds, and `lang-wasm` is partly done. `vendor-sqlite` is the SQLite amalgamation, not a library written here, and it keeps SQLite's public-domain header. `suite` builds whatever is checked out.
+| [`cjelly`](https://github.com/Ghoti-io/cjelly) | A GUI library that draws its own windows with Vulkan. The demo runs on Linux |
 
 ## Puns
 
