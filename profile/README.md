@@ -90,6 +90,7 @@ These build on one another, from a single curve up to a whole styled page.
 | [`security`](https://github.com/Ghoti-io/security) | The cryptographic building blocks: hashing, encryption, signatures, key exchange and password hashing |
 | [`certificate`](https://github.com/Ghoti-io/certificate) | Reads, creates and checks the certificates and keys that prove who you are talking to |
 | [`tls`](https://github.com/Ghoti-io/tls) | Secure connections with TLS 1.2 and 1.3, as a client or a server |
+| [`certificate-fetch`](https://github.com/Ghoti-io/certificate-fetch) | 📝 Goes online to find out whether a certificate has been revoked, so a secure connection can refuse it |
 
 ### Networking
 
