@@ -49,6 +49,7 @@ A library without a label is not necessarily finished. Its own README says what 
 | --- | --- |
 | [`text`](https://github.com/Ghoti-io/text) | Reads and writes JSON, YAML, TOML, CSV and INI |
 | [`markup`](https://github.com/Ghoti-io/markup) | Reads and writes HTML and XML, and works out which CSS styles apply to a document |
+| [`pdf`](https://github.com/Ghoti-io/pdf) | 📝 Reads, repairs and writes PDF files |
 | [`regex`](https://github.com/Ghoti-io/regex) | Regular expressions in the dialect you already know, including JavaScript, PCRE2, Perl, Python, POSIX, RE2 and Rust |
 
 ### Files and compression
